@@ -258,31 +258,34 @@ http://localhost:5173
 5. NGOs can submit food requests.
 6. Donors can manage incoming requests.
 7. Administrators can manage platform activities.
-
----
-
 ## 📸 8. Screenshots and Demonstration
 
-Screenshots of the application can be added to the repository under:
+### 1. Admin Dashboard
+![Admin Dashboard](screenshots/Admin.png)
 
-```text
-screenshots/
-```
+### 2. Donor Dashboard
+![Donor Dashboard](screenshots/Donor.png)
 
-Recommended screenshots:
+### 3. Login Page
+![Login Page](screenshots/login.png)
 
-| Screenshot          | Description                |
-| ------------------- | -------------------------- |
-| home.png            | FoodRescue homepage        |
-| login.png           | Login page                 |
-| register.png        | Registration page          |
-| donor-dashboard.png | Donor dashboard            |
-| food-listing.png    | Create food donation       |
-| ngo-dashboard.png   | NGO dashboard              |
-| browse-food.png     | Browse available donations |
-| admin-dashboard.png | Admin dashboard            |
-| about.png           | About page                 |
-| how-it-works.png    | How It Works page          |
+### 4. NGO Dashboard
+![NGO Dashboard](screenshots/NGO.png)
+
+### 5. NGO Dashboard – Additional View
+![NGO Dashboard Additional View](screenshots/NGO1.png)
+
+### 6. Registration Page
+![Registration Page](screenshots/Register.png)
+
+### 7. Registration Page – Additional View
+![Registration Page Additional View](screenshots/Register1.png)
+
+### Live Application
+Add your deployed frontend URL here.
+
+### GitHub Repository
+[FoodRescue – GitHub Repository](https://github.com/jaideeprachhA/FoodRescue)
 
 ### Live Application
 
