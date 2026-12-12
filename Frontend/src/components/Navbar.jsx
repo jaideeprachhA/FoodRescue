@@ -24,19 +24,35 @@ const Navbar = () => {
     }
   };
 
+  const handleHomeClick = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-container">
 
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand" onClick={handleHomeClick}>
           <span className="brand-icon">♻</span> FoodRescue
         </Link>
 
         <div className="navbar-links">
-          <Link to="/">Home</Link>
+          <Link to="/" onClick={handleHomeClick}>
+            Home
+          </Link>
+
+          <Link to="/about">
+            About
+          </Link>
+
+          <Link to="/how-it-works">
+            How It Works
+          </Link>
 
           {isAuthenticated && (
-            <Link to={getDashboardLink()}>Dashboard</Link>
+            <Link to={getDashboardLink()}>
+              Dashboard
+            </Link>
           )}
         </div>
 

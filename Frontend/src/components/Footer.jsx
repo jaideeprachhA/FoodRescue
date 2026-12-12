@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import "../styles/Common.css";
 
 const Footer = () => {
@@ -14,10 +15,10 @@ const Footer = () => {
         </div>
 
         <nav className="footer-links">
-          <a href="/">Home</a>
-          <a href="/#about">About</a>
-          <a href="/#how-it-works">How It Works</a>
-          <a href="/login">Login</a>
+          <Link to="/">Home</Link>
+          <Link to="/#about">About</Link>
+          <Link to="/#how-it-works">How It Works</Link>
+          <Link to="/login">Login</Link>
         </nav>
       </div>
 

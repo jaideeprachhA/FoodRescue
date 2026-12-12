@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import { getFoods } from "../services/api";
@@ -10,8 +10,70 @@ import ErrorMessage from "../components/ErrorMessage";
 import "../styles/Food.css";
 import "../styles/Home.css";
 
+// Space left for the sticky navbar (~77px) plus a little breathing room
+const NAVBAR_OFFSET = 90;
+
+// Returns the nearest ancestor that actually scrolls, or null when the
+// window itself is the scroller (the normal case).
+const getScrollParent = (element) => {
+  let parent = element.parentElement;
+
+  while (
+    parent &&
+    parent !== document.body &&
+    parent !== document.documentElement
+  ) {
+    const { overflowY } = window.getComputedStyle(parent);
+
+    if (
+      /(auto|scroll|overlay)/.test(overflowY) &&
+      parent.scrollHeight > parent.clientHeight
+    ) {
+      return parent;
+    }
+
+    parent = parent.parentElement;
+  }
+
+  return null;
+};
+
+// Scrolls to the element with the given id. Returns false if it
+// does not exist yet.
+const scrollToSection = (id) => {
+  const element = document.getElementById(id);
+  if (!element) return false;
+
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+    .matches
+    ? "auto"
+    : "smooth";
+
+  const container = getScrollParent(element);
+
+  if (container) {
+    const top =
+      element.getBoundingClientRect().top -
+      container.getBoundingClientRect().top +
+      container.scrollTop -
+      16;
+
+    container.scrollTo({ top: Math.max(top, 0), behavior });
+  } else {
+    const top =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      NAVBAR_OFFSET;
+
+    window.scrollTo({ top: Math.max(top, 0), behavior });
+  }
+
+  return true;
+};
+
 const Home = () => {
   const { user, isAuthenticated } = useAuth();
+  const location = useLocation();
 
   const [foods, setFoods] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -36,6 +98,36 @@ const Home = () => {
 
     fetchFoods();
   }, [isAuthenticated]);
+
+  // Scroll to #about / #how-it-works after the page has rendered.
+  // Re-runs on every navigation (location.key), so clicking the same
+  // link twice still scrolls. Polls briefly in case the section is
+  // not in the DOM yet.
+  useEffect(() => {
+    if (!location.hash) return;
+
+    let sectionId = location.hash.slice(1);
+    try {
+      sectionId = decodeURIComponent(sectionId);
+    } catch {
+      // keep the raw value if the hash is malformed
+    }
+
+    const startedAt = performance.now();
+    let frame;
+
+    const attempt = () => {
+      if (scrollToSection(sectionId)) return;
+
+      if (performance.now() - startedAt < 3000) {
+        frame = requestAnimationFrame(attempt);
+      }
+    };
+
+    frame = requestAnimationFrame(attempt);
+
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash, location.key]);
 
   return (
     <main className="home-page">
@@ -101,7 +193,7 @@ const Home = () => {
       </section>
 
       {/* Mission Section */}
-      <section className="mission-section">
+      <section id="about" className="mission-section">
         <div className="section-heading">
           <span>OUR MISSION</span>
           <h2>Turning Surplus Food Into Hope</h2>
@@ -142,7 +234,7 @@ const Home = () => {
       </section>
 
       {/* How It Works */}
-      <section className="how-section">
+      <section id="how-it-works" className="how-section">
         <div className="section-heading">
           <span>HOW IT WORKS</span>
           <h2>Three Simple Steps</h2>
